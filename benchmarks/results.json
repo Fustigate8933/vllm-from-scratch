@@ -1,0 +1,126 @@
+[
+  {
+    "timestamp": "2026-06-27 08:57:02",
+    "device": "cuda",
+    "prompt": "The meaning of life is",
+    "max_new_tokens": 100,
+    "phases": [
+      {
+        "phase": "phase1_naive",
+        "max_new_tokens": 100,
+        "tokens_generated": 100,
+        "elapsed_s": 0.2724,
+        "tok_per_sec": 367.0,
+        "prompt_len": 5,
+        "output_preview": "The meaning of life is not the same as the meaning of death.\n\nThe meaning of lif"
+      },
+      {
+        "phase": "phase2_kvcache",
+        "max_new_tokens": 100,
+        "tokens_generated": 100,
+        "elapsed_s": 0.1998,
+        "tok_per_sec": 500.4,
+        "prompt_len": 5,
+        "output_preview": "The meaning of life is not the same as the meaning of death.\n\nThe meaning of lif"
+      },
+      {
+        "phase": "phase3_paged",
+        "max_new_tokens": 100,
+        "tokens_generated": 100,
+        "elapsed_s": 0.2484,
+        "tok_per_sec": 402.6,
+        "prompt_len": 5,
+        "output_preview": "The meaning of life is not the same as the meaning of death.\n\nThe meaning of lif"
+      }
+    ],
+    "gpu": "NVIDIA GeForce RTX 4080 Laptop GPU"
+  },
+  {
+    "timestamp": "2026-06-27 10:09:44",
+    "device": "cuda",
+    "prompt": "The meaning of life is",
+    "max_new_tokens": 100,
+    "phases": [
+      {
+        "phase": "phase1_naive",
+        "max_new_tokens": 100,
+        "tokens_generated": 100,
+        "elapsed_s": 0.5831,
+        "tok_per_sec": 171.5,
+        "prompt_len": 5,
+        "output_preview": "The meaning of life is not the same as the meaning of death.\n\nThe meaning of lif"
+      },
+      {
+        "phase": "phase2_kvcache",
+        "max_new_tokens": 100,
+        "tokens_generated": 100,
+        "elapsed_s": 0.2956,
+        "tok_per_sec": 338.3,
+        "prompt_len": 5,
+        "output_preview": "The meaning of life is not the same as the meaning of death.\n\nThe meaning of lif"
+      },
+      {
+        "phase": "phase3_paged",
+        "max_new_tokens": 100,
+        "tokens_generated": 100,
+        "elapsed_s": 0.2951,
+        "tok_per_sec": 338.9,
+        "prompt_len": 5,
+        "output_preview": "The meaning of life is not the same as the meaning of death.\n\nThe meaning of lif"
+      },
+      {
+        "phase": "phase4_scheduler",
+        "num_requests": 8,
+        "total_output_tokens": 400,
+        "elapsed_s": 1.2809,
+        "tok_per_sec": 312.3,
+        "requests_per_sec": 6.25
+      }
+    ],
+    "gpu": "NVIDIA GeForce RTX 4080 Laptop GPU"
+  },
+  {
+    "timestamp": "2026-06-27 12:07:45",
+    "device": "cuda",
+    "prompt": "The meaning of life is",
+    "max_new_tokens": 100,
+    "phases": [
+      {
+        "phase": "phase1_naive",
+        "max_new_tokens": 100,
+        "tokens_generated": 100,
+        "elapsed_s": 0.2737,
+        "tok_per_sec": 365.3,
+        "prompt_len": 5,
+        "output_preview": "The meaning of life is not the same as the meaning of death.\n\nThe meaning of lif"
+      },
+      {
+        "phase": "phase2_kvcache",
+        "max_new_tokens": 100,
+        "tokens_generated": 100,
+        "elapsed_s": 0.1944,
+        "tok_per_sec": 514.3,
+        "prompt_len": 5,
+        "output_preview": "The meaning of life is not the same as the meaning of death.\n\nThe meaning of lif"
+      },
+      {
+        "phase": "phase3_paged",
+        "max_new_tokens": 100,
+        "tokens_generated": 100,
+        "elapsed_s": 0.3211,
+        "tok_per_sec": 311.4,
+        "prompt_len": 5,
+        "output_preview": "The meaning of life is not the same as the meaning of death.\n\nThe meaning of lif"
+      },
+      {
+        "phase": "phase4_scheduler",
+        "num_requests": 8,
+        "total_output_tokens": 400,
+        "elapsed_s": 0.5302,
+        "tok_per_sec": 754.4,
+        "requests_per_sec": 15.09
+      }
+    ],
+    "gpu": "NVIDIA GeForce RTX 4080 Laptop GPU"
+  }
+]
