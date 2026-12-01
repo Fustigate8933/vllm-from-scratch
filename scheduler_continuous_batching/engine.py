@@ -16,7 +16,8 @@ from scheduler_continuous_batching.request import SequenceRequest, SequenceStatu
 
 
 class LLMEngine:
-    def __init__(self, weights: dict, block_size: int = 16, num_blocks: int = 64, max_batch_size: int = 8, device: str = "cuda"):
+    def __init__(self, weights: dict, block_size: int = 16, num_blocks: int = 64, max_batch_size: int = 8, device: str | None = None):
+        device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.weights = weights
         self.device = device
         self.block_size = block_size

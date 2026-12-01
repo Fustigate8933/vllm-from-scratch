@@ -67,7 +67,8 @@ class PagedKVCache:
         v_cache: (n_layers, num_blocks, block_size, n_heads, d_head)
     """
 
-    def __init__(self, num_blocks: int, block_size: int, n_layers: int, n_heads: int, d_head: int, device: str = "cuda"):
+    def __init__(self, num_blocks: int, block_size: int, n_layers: int, n_heads: int, d_head: int, device: str | None = None):
+        device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.block_size = block_size
         self.n_layers = n_layers
         self.n_heads = n_heads
