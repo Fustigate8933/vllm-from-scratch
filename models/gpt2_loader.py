@@ -24,8 +24,9 @@ def load_gpt2_weights(model_name: str = "gpt2", device: str = "cpu") -> dict:
         - "blocks.{i}.mlp.c_proj.weight", "blocks.{i}.mlp.c_proj.bias"
         - "ln_f.weight", "ln_f.bias"  (final layer norm)
 
-    Note: GPT-2 uses Conv1D (transposed) for linear layers.
-          c_attn.weight is (d_model, 3*d_model) — already transposed here for you.
+    Note: GPT-2 uses Conv1D for its linear layers. Conv1D stores weights as
+          (in_features, out_features), which is the layout a plain
+          `x @ weight + bias` expects, so no transpose is applied here.
     """
     model = GPT2LMHeadModel.from_pretrained(model_name)
     sd = model.state_dict()
@@ -52,14 +53,15 @@ def load_gpt2_weights(model_name: str = "gpt2", device: str = "cpu") -> dict:
         weights[f"{b}.ln2.weight"] = sd[f"{prefix}.ln_2.weight"].to(device)
         weights[f"{b}.ln2.bias"] = sd[f"{prefix}.ln_2.bias"].to(device)
 
-        # Attention (Conv1D stores weights transposed: (in, out))
-        # We transpose so you can do x @ weight + bias
+        # Attention. Conv1D stores weights as (in_features, out_features):
+        # (768, 2304) for the fused QKV projection, (768, 768) for the output
+        # projection. That matches `x @ weight + bias`, so nothing is transposed.
         weights[f"{b}.attn.c_attn.weight"] = sd[f"{prefix}.attn.c_attn.weight"].to(device)  # (768, 2304)
         weights[f"{b}.attn.c_attn.bias"] = sd[f"{prefix}.attn.c_attn.bias"].to(device)      # (2304,)
         weights[f"{b}.attn.c_proj.weight"] = sd[f"{prefix}.attn.c_proj.weight"].to(device)   # (768, 768)
         weights[f"{b}.attn.c_proj.bias"] = sd[f"{prefix}.attn.c_proj.bias"].to(device)       # (768,)
 
-        # MLP (also Conv1D)
+        # MLP (also Conv1D, so also stored as (in_features, out_features))
         weights[f"{b}.mlp.c_fc.weight"] = sd[f"{prefix}.mlp.c_fc.weight"].to(device)        # (768, 3072)
         weights[f"{b}.mlp.c_fc.bias"] = sd[f"{prefix}.mlp.c_fc.bias"].to(device)            # (3072,)
         weights[f"{b}.mlp.c_proj.weight"] = sd[f"{prefix}.mlp.c_proj.weight"].to(device)    # (3072, 768)
@@ -72,6 +74,19 @@ def load_gpt2_weights(model_name: str = "gpt2", device: str = "cpu") -> dict:
     del model, sd
     return weights
 
-weights = load_gpt2_weights(device="cuda")
-print(weights.keys())
-print(type(weights["blocks.0.ln1.weight"]))
+
+def main():
+    """Load GPT-2 and report what landed in the weights dict.
+
+    Kept behind an explicit call (and `if __name__ == "__main__"`) so that
+    `import models.gpt2_loader` stays free of downloads and CUDA use.
+    """
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    print(f"Loading GPT-2 on {device}...")
+    weights = load_gpt2_weights(device=device)
+    print(weights.keys())
+    print(type(weights["blocks.0.ln1.weight"]))
+
+
+if __name__ == "__main__":
+    main()
