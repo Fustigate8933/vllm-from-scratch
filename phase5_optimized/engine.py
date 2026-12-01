@@ -187,18 +187,9 @@ class TritonLLMEngine:
                 next_token = self._forward_one_token(token_id, pos, req.block_table_ids)
             req.output_tokens.append(next_token)
 
-        # Decode with Triton kernel
-        decode_reqs = []
-        for req in sched_output.decode_requests:
-            pos = req.num_tokens - 1
-            block_idx = pos // self.block_size
-            if block_idx >= len(req.block_table_ids):
-                if self.scheduler.num_free_blocks > 0:
-                    block_id = self.scheduler.allocate_block()
-                    req.block_table_ids.append(block_id)
-                else:
-                    continue
-            decode_reqs.append(req)
+        # Decode with Triton kernel. The scheduler already allocated every block
+        # this step needs, so the decision list can be used as-is.
+        decode_reqs = sched_output.decode_requests
 
         if decode_reqs:
             next_tokens = self._batched_decode_triton(decode_reqs)

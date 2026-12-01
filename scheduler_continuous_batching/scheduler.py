@@ -45,12 +45,9 @@ class Scheduler:
         return math.ceil(len(req.prompt_tokens) / self.block_size)
 
     def blocks_needed_for_decode(self, req: SequenceRequest) -> int:
-        """Does this decode step need a new block? (current block full)"""
-        total_tokens = req.num_tokens
-        # If total_tokens is exactly a multiple of block_size, we need a new block
-        if total_tokens % self.block_size == 0:
-            return 1
-        return 0
+        """How many blocks the next decode step is still missing."""
+        blocks_to_hold_sequence = math.ceil(req.num_tokens / self.block_size)
+        return max(0, blocks_to_hold_sequence - len(req.block_table_ids))
 
     def schedule(self) -> SchedulerOutput:
         """
@@ -66,8 +63,8 @@ class Scheduler:
             needed = self.blocks_needed_for_decode(req)
             if needed:
                 if len(self.free_block_ids) >= needed:
-                    block_id = self.allocate_block()
-                    req.block_table_ids.append(block_id)
+                    for _ in range(needed):
+                        req.block_table_ids.append(self.allocate_block())
                 else:
                     # Can't allocate — stall this request
                     # (Real vLLM would preempt lowest priority here)
