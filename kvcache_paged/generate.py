@@ -244,5 +244,5 @@ if __name__ == "__main__":
     print(f"Output: {output_text}")
     print(f"Generated {tokens_generated} tokens in {elapsed:.2f}s")
     print(f"Speed: {tokens_generated / elapsed:.1f} tok/s (paged attention)")
-    print(f"\nPhase 1 (naive): 191.2 tok/s")
-    print(f"Note: paging adds overhead for 1 request. The win is multi-request memory efficiency.")
+    print("\nRun `python -m naive.generate` on the same machine for the phase 1 baseline.")
+    print("Note: paging adds overhead for 1 request. The win is multi-request memory efficiency.")
