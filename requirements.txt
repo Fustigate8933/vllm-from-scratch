@@ -1,3 +1,10 @@
-torch>=2.1.0
-transformers>=4.35.0
-numpy
+# Pinned to the versions the project was run and benchmarked with:
+#   Python 3.12.3, torch 2.12.1+cu130, transformers 5.12.1, triton 3.7.1,
+#   numpy 2.5.0  (RTX 4080 Laptop, see benchmarks/README.md)
+# The development environment used the CUDA 13.0 torch wheel; install with
+#   pip install torch==2.12.1 --index-url https://download.pytorch.org/whl/cu130
+# or use https://download.pytorch.org/whl/cpu for a CPU-only wheel.
+torch==2.12.1
+transformers==5.12.1
+triton==3.7.1
+numpy==2.5.0

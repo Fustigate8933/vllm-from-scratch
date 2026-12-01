@@ -1,6 +1,14 @@
 [project]
 name = "vllm-from-scratch"
 version = "0.1.0"
+description = "vLLM's core serving loop reimplemented from scratch, phase by phase"
+requires-python = ">=3.12"
+dependencies = [
+    "torch==2.12.1",
+    "transformers==5.12.1",
+    "triton==3.7.1",
+    "numpy==2.5.0",
+]
 
 [tool.setuptools.packages.find]
 where = ["."]
