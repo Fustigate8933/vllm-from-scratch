@@ -8,7 +8,7 @@ import time
 import torch
 from transformers import GPT2Tokenizer
 from models.gpt2_loader import load_gpt2_weights
-from phase4_scheduler.engine import LLMEngine, benchmark
+from scheduler_continuous_batching.engine import LLMEngine, benchmark
 
 
 def main():
@@ -53,7 +53,7 @@ def main():
 
     # --- Compare: sequential (no batching) ---
     print("\n--- Comparison: sequential (one at a time) ---")
-    from phase2_kvcache.generate import generate as gen2
+    from kvcache.generate import generate as gen2
 
     start = time.perf_counter()
     for p in prompts:

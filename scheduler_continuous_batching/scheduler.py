@@ -3,7 +3,7 @@ Scheduler: decides which requests to run each iteration.
 """
 
 import math
-from phase4_scheduler.request import SequenceRequest, SequenceStatus
+from scheduler_continuous_batching.request import SequenceRequest, SequenceStatus
 
 
 class SchedulerOutput:
@@ -69,9 +69,9 @@ class Scheduler:
                     block_id = self.allocate_block()
                     req.block_table_ids.append(block_id)
                 else:
-                    # No preemption for now — just stall
+                    # Can't allocate — stall this request
                     # (Real vLLM would preempt lowest priority here)
-                    pass
+                    continue
             output.decode_requests.append(req)
 
         # --- Admit waiting requests (prefill) ---

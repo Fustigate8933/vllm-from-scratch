@@ -10,9 +10,9 @@ Each step():
 
 import torch
 import torch.nn.functional as F
-from phase3_paged.generate import PagedKVCache
-from phase4_scheduler.scheduler import Scheduler, SchedulerOutput
-from phase4_scheduler.request import SequenceRequest, SequenceStatus
+from kvcache_paged.generate import PagedKVCache
+from scheduler_continuous_batching.scheduler import Scheduler, SchedulerOutput
+from scheduler_continuous_batching.request import SequenceRequest, SequenceStatus
 
 
 class LLMEngine:
@@ -132,17 +132,7 @@ class LLMEngine:
             req.output_tokens.append(next_token)
 
         # 4. Decode running requests — BATCHED forward pass
-        decode_reqs = []
-        for req in sched_output.decode_requests:
-            pos = req.num_tokens - 1
-            block_idx = pos // self.block_size
-            if block_idx >= len(req.block_table_ids):
-                if self.scheduler.num_free_blocks > 0:
-                    block_id = self.scheduler.allocate_block()
-                    req.block_table_ids.append(block_id)
-                else:
-                    continue
-            decode_reqs.append(req)
+        decode_reqs = sched_output.decode_requests
 
         if decode_reqs:
             next_tokens = self._batched_decode(decode_reqs)
