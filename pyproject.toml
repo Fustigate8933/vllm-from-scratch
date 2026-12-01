@@ -1,0 +1,7 @@
+[project]
+name = "vllm-from-scratch"
+version = "0.1.0"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["models*", "naive*", "kvcache*", "kvcache_paged*", "scheduler_continuous_batching*", "phase5_optimized*", "benchmarks*", "tests*"]
