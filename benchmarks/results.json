@@ -122,5 +122,371 @@
       }
     ],
     "gpu": "NVIDIA GeForce RTX 4080 Laptop GPU"
+  },
+  {
+    "timestamp": "2026-06-27 15:05:06",
+    "device": "cuda",
+    "prompt": "The meaning of life is",
+    "max_new_tokens": 200,
+    "phases": [],
+    "gpu": "NVIDIA GeForce RTX 4080 Laptop GPU"
+  },
+  {
+    "timestamp": "2026-06-27 15:05:17",
+    "device": "cuda",
+    "prompt": "The meaning of life is",
+    "max_new_tokens": 200,
+    "phases": [],
+    "gpu": "NVIDIA GeForce RTX 4080 Laptop GPU"
+  },
+  {
+    "timestamp": "2026-06-27 15:05:44",
+    "device": "cuda",
+    "prompt": "The meaning of life is",
+    "max_new_tokens": 200,
+    "phases": [],
+    "gpu": "NVIDIA GeForce RTX 4080 Laptop GPU"
+  },
+  {
+    "timestamp": "2026-06-27 15:06:31",
+    "device": "cuda",
+    "prompt": "The meaning of life is",
+    "max_new_tokens": 200,
+    "phases": [],
+    "gpu": "NVIDIA GeForce RTX 4080 Laptop GPU"
+  },
+  {
+    "timestamp": "2026-06-27 15:08:05",
+    "device": "cuda",
+    "prompt": "The meaning of life is",
+    "max_new_tokens": 100,
+    "phases": [
+      {
+        "phase": "naive",
+        "max_new_tokens": 100,
+        "tokens_generated": 100,
+        "elapsed_s": 0.2796,
+        "tok_per_sec": 357.6,
+        "prompt_len": 5,
+        "memory": {
+          "before_mb": 959.1,
+          "after_mb": 959.1,
+          "peak_mb": 1002.0,
+          "delta_mb": 0.0
+        },
+        "output_preview": "The meaning of life is not the same as the meaning of death.\n\nThe meaning of lif"
+      },
+      {
+        "phase": "kvcache",
+        "max_new_tokens": 100,
+        "tokens_generated": 100,
+        "elapsed_s": 0.195,
+        "tok_per_sec": 512.8,
+        "prompt_len": 5,
+        "memory": {
+          "before_mb": 959.1,
+          "after_mb": 959.1,
+          "peak_mb": 967.2,
+          "delta_mb": 0.0
+        },
+        "output_preview": "The meaning of life is not the same as the meaning of death.\n\nThe meaning of lif"
+      },
+      {
+        "phase": "kvcache_paged",
+        "max_new_tokens": 100,
+        "tokens_generated": 100,
+        "elapsed_s": 0.2459,
+        "tok_per_sec": 406.6,
+        "prompt_len": 5,
+        "memory": {
+          "before_mb": 959.1,
+          "after_mb": 959.1,
+          "peak_mb": 1032.5,
+          "delta_mb": 0.0
+        },
+        "output_preview": "The meaning of life is not the same as the meaning of death.\n\nThe meaning of lif"
+      },
+      {
+        "phase": "phase4_scheduler",
+        "num_requests": 8,
+        "total_output_tokens": 400,
+        "elapsed_s": 0.5576,
+        "tok_per_sec": 717.4,
+        "requests_per_sec": 14.35
+      }
+    ],
+    "gpu": "NVIDIA GeForce RTX 4080 Laptop GPU"
+  },
+  {
+    "timestamp": "2026-06-27 15:41:16",
+    "device": "cuda",
+    "prompt": "The meaning of life is",
+    "max_new_tokens": 100,
+    "phases": [
+      {
+        "phase": "naive",
+        "max_new_tokens": 100,
+        "tokens_generated": 100,
+        "elapsed_s": 0.4205,
+        "tok_per_sec": 237.8,
+        "prompt_len": 5,
+        "memory": {
+          "before_mb": 959.1,
+          "after_mb": 959.1,
+          "peak_mb": 1002.0,
+          "delta_mb": 0.0
+        },
+        "output_preview": "The meaning of life is not the same as the meaning of death.\n\nThe meaning of lif"
+      },
+      {
+        "phase": "kvcache",
+        "max_new_tokens": 100,
+        "tokens_generated": 100,
+        "elapsed_s": 0.2297,
+        "tok_per_sec": 435.4,
+        "prompt_len": 5,
+        "memory": {
+          "before_mb": 959.1,
+          "after_mb": 959.1,
+          "peak_mb": 967.2,
+          "delta_mb": 0.0
+        },
+        "output_preview": "The meaning of life is not the same as the meaning of death.\n\nThe meaning of lif"
+      },
+      {
+        "phase": "kvcache_paged",
+        "max_new_tokens": 100,
+        "tokens_generated": 100,
+        "elapsed_s": 0.2625,
+        "tok_per_sec": 381.0,
+        "prompt_len": 5,
+        "memory": {
+          "before_mb": 959.1,
+          "after_mb": 959.1,
+          "peak_mb": 1032.5,
+          "delta_mb": 0.0
+        },
+        "output_preview": "The meaning of life is not the same as the meaning of death.\n\nThe meaning of lif"
+      },
+      {
+        "phase": "phase4_scheduler",
+        "num_requests": 8,
+        "total_output_tokens": 400,
+        "elapsed_s": 0.633,
+        "tok_per_sec": 631.9,
+        "requests_per_sec": 12.64
+      }
+    ],
+    "gpu": "NVIDIA GeForce RTX 4080 Laptop GPU"
+  },
+  {
+    "timestamp": "2026-06-27 15:43:22",
+    "device": "cuda",
+    "prompt": "The meaning of life is",
+    "max_new_tokens": 100,
+    "phases": [
+      {
+        "phase": "naive",
+        "max_new_tokens": 100,
+        "tokens_generated": 100,
+        "elapsed_s": 0.5779,
+        "tok_per_sec": 173.0,
+        "prompt_len": 5,
+        "memory": {
+          "before_mb": 959.1,
+          "after_mb": 959.1,
+          "peak_mb": 1002.0,
+          "delta_mb": 0.0
+        },
+        "output_preview": "The meaning of life is not the same as the meaning of death.\n\nThe meaning of lif"
+      },
+      {
+        "phase": "kvcache",
+        "max_new_tokens": 100,
+        "tokens_generated": 100,
+        "elapsed_s": 0.2658,
+        "tok_per_sec": 376.3,
+        "prompt_len": 5,
+        "memory": {
+          "before_mb": 959.1,
+          "after_mb": 959.1,
+          "peak_mb": 967.2,
+          "delta_mb": 0.0
+        },
+        "output_preview": "The meaning of life is not the same as the meaning of death.\n\nThe meaning of lif"
+      },
+      {
+        "phase": "kvcache_paged",
+        "max_new_tokens": 100,
+        "tokens_generated": 100,
+        "elapsed_s": 0.3507,
+        "tok_per_sec": 285.1,
+        "prompt_len": 5,
+        "memory": {
+          "before_mb": 959.1,
+          "after_mb": 959.1,
+          "peak_mb": 1032.5,
+          "delta_mb": 0.0
+        },
+        "output_preview": "The meaning of life is not the same as the meaning of death.\n\nThe meaning of lif"
+      },
+      {
+        "phase": "phase4_scheduler",
+        "num_requests": 8,
+        "total_output_tokens": 400,
+        "elapsed_s": 0.5678,
+        "tok_per_sec": 704.5,
+        "requests_per_sec": 14.09
+      },
+      {
+        "phase": "phase5_triton",
+        "num_requests": 8,
+        "total_output_tokens": 400,
+        "elapsed_s": 40.4427,
+        "tok_per_sec": 9.9,
+        "requests_per_sec": 0.2
+      }
+    ],
+    "gpu": "NVIDIA GeForce RTX 4080 Laptop GPU"
+  },
+  {
+    "timestamp": "2026-06-27 15:44:36",
+    "device": "cuda",
+    "prompt": "The meaning of life is",
+    "max_new_tokens": 100,
+    "phases": [
+      {
+        "phase": "naive",
+        "max_new_tokens": 100,
+        "tokens_generated": 100,
+        "elapsed_s": 0.4286,
+        "tok_per_sec": 233.3,
+        "prompt_len": 5,
+        "memory": {
+          "before_mb": 959.1,
+          "after_mb": 959.1,
+          "peak_mb": 1002.0,
+          "delta_mb": 0.0
+        },
+        "output_preview": "The meaning of life is not the same as the meaning of death.\n\nThe meaning of lif"
+      },
+      {
+        "phase": "kvcache",
+        "max_new_tokens": 100,
+        "tokens_generated": 100,
+        "elapsed_s": 0.2282,
+        "tok_per_sec": 438.3,
+        "prompt_len": 5,
+        "memory": {
+          "before_mb": 959.1,
+          "after_mb": 959.1,
+          "peak_mb": 967.2,
+          "delta_mb": 0.0
+        },
+        "output_preview": "The meaning of life is not the same as the meaning of death.\n\nThe meaning of lif"
+      },
+      {
+        "phase": "kvcache_paged",
+        "max_new_tokens": 100,
+        "tokens_generated": 100,
+        "elapsed_s": 0.2714,
+        "tok_per_sec": 368.5,
+        "prompt_len": 5,
+        "memory": {
+          "before_mb": 959.1,
+          "after_mb": 959.1,
+          "peak_mb": 1032.5,
+          "delta_mb": 0.0
+        },
+        "output_preview": "The meaning of life is not the same as the meaning of death.\n\nThe meaning of lif"
+      },
+      {
+        "phase": "phase4_scheduler",
+        "num_requests": 8,
+        "total_output_tokens": 400,
+        "elapsed_s": 0.5448,
+        "tok_per_sec": 734.3,
+        "requests_per_sec": 14.69
+      },
+      {
+        "phase": "phase5_triton",
+        "num_requests": 8,
+        "total_output_tokens": 400,
+        "elapsed_s": 5.9009,
+        "tok_per_sec": 67.8,
+        "requests_per_sec": 1.36
+      }
+    ],
+    "gpu": "NVIDIA GeForce RTX 4080 Laptop GPU"
+  },
+  {
+    "timestamp": "2026-06-27 15:45:42",
+    "device": "cuda",
+    "prompt": "The meaning of life is",
+    "max_new_tokens": 500,
+    "phases": [
+      {
+        "phase": "naive",
+        "max_new_tokens": 500,
+        "tokens_generated": 500,
+        "elapsed_s": 36.6499,
+        "tok_per_sec": 13.6,
+        "prompt_len": 5,
+        "memory": {
+          "before_mb": 959.1,
+          "after_mb": 959.1,
+          "peak_mb": 1178.0,
+          "delta_mb": 0.0
+        },
+        "output_preview": "The meaning of life is not the same as the meaning of death.\n\nThe meaning of lif"
+      },
+      {
+        "phase": "kvcache",
+        "max_new_tokens": 500,
+        "tokens_generated": 500,
+        "elapsed_s": 2.1612,
+        "tok_per_sec": 231.4,
+        "prompt_len": 5,
+        "memory": {
+          "before_mb": 959.1,
+          "after_mb": 959.1,
+          "peak_mb": 1011.3,
+          "delta_mb": 0.0
+        },
+        "output_preview": "The meaning of life is not the same as the meaning of death.\n\nThe meaning of lif"
+      },
+      {
+        "phase": "kvcache_paged",
+        "max_new_tokens": 500,
+        "tokens_generated": 500,
+        "elapsed_s": 5.0864,
+        "tok_per_sec": 98.3,
+        "prompt_len": 5,
+        "memory": {
+          "before_mb": 959.1,
+          "after_mb": 959.1,
+          "peak_mb": 1039.3,
+          "delta_mb": 0.0
+        },
+        "output_preview": "The meaning of life is not the same as the meaning of death.\n\nThe meaning of lif"
+      },
+      {
+        "phase": "phase4_scheduler",
+        "num_requests": 8,
+        "total_output_tokens": 400,
+        "elapsed_s": 0.7295,
+        "tok_per_sec": 548.3,
+        "requests_per_sec": 10.97
+      },
+      {
+        "phase": "phase5_triton",
+        "num_requests": 8,
+        "total_output_tokens": 400,
+        "elapsed_s": 1.3628,
+        "tok_per_sec": 293.5,
+        "requests_per_sec": 5.87
+      }
+    ],
+    "gpu": "NVIDIA GeForce RTX 4080 Laptop GPU"
   }
 ]
