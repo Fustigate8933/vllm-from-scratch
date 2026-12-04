@@ -8,3 +8,7 @@ torch==2.12.1
 transformers==5.12.1
 triton==3.7.1
 numpy==2.5.0
+
+# Live demo (demo/serve.py). Pinned to the versions this was run with.
+fastapi==0.165.1
+uvicorn==0.55.0

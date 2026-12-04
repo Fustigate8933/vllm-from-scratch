@@ -61,6 +61,27 @@ CUDA_VISIBLE_DEVICES="" python -m kvcache_paged.generate
 
 Phase 5 has no `__main__` block; it is measured through `benchmarks.run_all`.
 
+## Live demo
+
+A browser demo drives the phase 4 engine directly: GPT-2 is loaded once, every
+prompt goes through the same continuous-batching scheduler, tokens stream to the
+page as they are produced, and a HUD shows engine-measured numbers (decode batch
+size, run-queue depth, paged-KV blocks in use, tokens/s, TTFT, inter-token
+latency). A "fire N concurrent" button queues several requests at once so the
+batch occupancy and aggregate throughput visibly rise.
+
+```bash
+uvicorn demo.serve:app --host 127.0.0.1 --port 8000
+# then open http://127.0.0.1:8000
+```
+
+Runs on CUDA when available and on CPU otherwise. See `demo/README.md` for the
+concurrency model, the endpoint list, and exactly where each HUD number comes
+from.
+
+![Live demo: 32 concurrent requests, decode batch size 8, 37% of the paged KV
+pool in use](docs/demo.png)
+
 ## Benchmarks
 
 ```bash
@@ -83,8 +104,12 @@ python tests/test_scheduler_blocks.py     # or: python -m pytest tests/
 downloads GPT-2 and needs both models in memory, so it is skipped unless you opt
 in with `RUN_DOWNLOAD_TESTS=1`.
 
-`pytest` is not a runtime dependency; install it separately if you want the
-runner (`pip install pytest`).
+The demo has its own CPU-only tests (fake engine, no weights, no network):
+`tests/test_demo_metrics.py`, `tests/test_demo_runtime.py`,
+`tests/test_demo_server.py`.
+
+`pytest` and `httpx` are not runtime dependencies; install them separately for
+the test run (`pip install pytest httpx`).
 
 ## Layout
 
@@ -96,5 +121,6 @@ kvcache_paged/generate.py              phase 3 (block pool, block table)
 scheduler_continuous_batching/         phase 4 (request, scheduler, engine)
 phase5_optimized/                      phase 5 (Triton kernel + engine)
 benchmarks/run_all.py                  phase comparison harness
+demo/                                  live streaming server + HUD page
 tests/                                 CPU unit test + download-gated parity test
 ```

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>vLLM from scratch — live serving demo</title>
+<link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="dot" id="conn-dot" aria-hidden="true"></span>
+    <h1>vLLM from scratch <span class="muted">/ continuous batching, live</span></h1>
+  </div>
+  <div class="badges">
+    <span class="badge" id="badge-device">device: …</span>
+    <span class="badge" id="badge-batch">max batch: …</span>
+    <span class="badge" id="badge-conn">connecting…</span>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel prompt-panel">
+    <label class="section-label" for="prompt">Prompt</label>
+    <textarea id="prompt" rows="3" spellcheck="false">In a world where language models are served efficiently, the most important idea is</textarea>
+
+    <div class="controls">
+      <label class="inline">
+        max new tokens
+        <input id="max-new" type="number" min="1" max="256" value="48" />
+      </label>
+      <label class="inline">
+        burst size
+        <input id="burst-n" type="number" min="1" max="32" value="8" />
+      </label>
+      <button id="generate" class="primary">Generate (streamed)</button>
+      <button id="burst" class="secondary">Fire <span id="burst-label">8</span> concurrent</button>
+    </div>
+
+    <div class="stream-block">
+      <div class="stream-head">
+        <span class="section-label">Streamed output</span>
+        <span class="hint" id="main-status">idle</span>
+      </div>
+      <pre id="output" class="output" aria-live="polite"></pre>
+    </div>
+  </section>
+
+  <section class="panel hud-panel">
+    <div class="stream-head">
+      <span class="section-label">Engine HUD</span>
+      <span class="hint">engine-sourced, per step</span>
+    </div>
+
+    <div class="hud-grid">
+      <div class="metric">
+        <span class="metric-label">tokens/s (2s window)</span>
+        <span class="metric-value" id="m-tps">—</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">TTFT p50 / last</span>
+        <span class="metric-value" id="m-ttft">—</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">ITL p50</span>
+        <span class="metric-value" id="m-itl50">—</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">ITL p95</span>
+        <span class="metric-value" id="m-itl95">—</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">decode batch size</span>
+        <span class="metric-value" id="m-batch">—</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">run queue / running</span>
+        <span class="metric-value" id="m-queue">—</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">step time</span>
+        <span class="metric-value" id="m-step">—</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">tokens generated</span>
+        <span class="metric-value" id="m-total">—</span>
+      </div>
+    </div>
+
+    <div class="kv-block">
+      <div class="kv-head">
+        <span class="section-label">Paged KV cache</span>
+        <span class="hint" id="m-kv-text">—</span>
+      </div>
+      <div class="kv-bar"><div class="kv-fill" id="m-kv-fill"></div></div>
+      <p class="footnote">Blocks in use / pool size, read from the scheduler's free list.</p>
+    </div>
+
+    <div class="spark-block">
+      <div class="kv-head">
+        <span class="section-label">Throughput</span>
+        <span class="hint">tokens/s, last 30 samples</span>
+      </div>
+      <canvas id="spark" width="520" height="72"></canvas>
+    </div>
+  </section>
+
+  <section class="panel lanes-panel">
+    <div class="stream-head">
+      <span class="section-label">Concurrent requests</span>
+      <span class="hint" id="lanes-count">none yet — press “Fire N concurrent”</span>
+    </div>
+    <div id="lanes" class="lanes"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  Same <code>LLMEngine</code> as <code>scheduler_continuous_batching/</code>: one scheduler,
+  one step loop, every request batched by the engine.
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
