@@ -1,8 +1,7 @@
 # vLLM From Scratch
 
 Reimplementation of vLLM's core LLM serving engine, built up in five phases on
-top of a hand-written GPT-2 forward pass (no `model.generate()`, no attention
-library — just PyTorch, and Triton for the last phase).
+top of a hand-written GPT-2 forward pass.
 
 ## What each phase demonstrates
 
