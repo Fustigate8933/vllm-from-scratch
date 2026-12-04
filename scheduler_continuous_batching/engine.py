@@ -8,11 +8,38 @@ Each step():
     4. Collect output tokens
 """
 
+import time
+from dataclasses import dataclass, field
+
 import torch
 import torch.nn.functional as F
 from kvcache_paged.generate import PagedKVCache
 from scheduler_continuous_batching.scheduler import Scheduler, SchedulerOutput
 from scheduler_continuous_batching.request import SequenceRequest, SequenceStatus
+
+
+@dataclass
+class StepStats:
+    """Honest per-step record, filled in by LLMEngine.step().
+
+    The demo server (and anyone else) can read `engine.last_step_stats` after
+    each step to get the engine's own view of what happened: which requests
+    advanced, which tokens were produced, how big the decode batch was, and how
+    many KV blocks / queue slots were in use. Nothing here is estimated.
+    """
+
+    step_index: int
+    prefill_request_ids: list[int] = field(default_factory=list)
+    decode_request_ids: list[int] = field(default_factory=list)
+    # request_id -> tokens appended to output_tokens during this step
+    new_tokens: dict[int, list[int]] = field(default_factory=dict)
+    finished_request_ids: list[int] = field(default_factory=list)
+    batch_size: int = 0          # sequences in the batched decode pass
+    running: int = 0             # requests the scheduler holds as running
+    waiting: int = 0             # requests still queued for admission
+    free_blocks: int = 0         # KV blocks currently on the free list
+    total_blocks: int = 0        # KV blocks in the pool
+    step_time_s: float = 0.0
 
 
 class LLMEngine:
@@ -29,6 +56,8 @@ class LLMEngine:
         self.scheduler = Scheduler(block_size, num_blocks, max_batch_size)
         self.kv_cache = PagedKVCache(num_blocks, block_size, self.n_layers, self.n_heads, self.d_head, device)
         self.next_request_id = 0
+        self.step_count = 0
+        self.last_step_stats: StepStats | None = None
 
     def add_request(self, prompt_tokens: list[int], max_new_tokens: int = 50) -> int:
         req_id = self.next_request_id
@@ -118,17 +147,30 @@ class LLMEngine:
         return k, v
 
     def step(self) -> list[SequenceRequest]:
-        """One engine iteration."""
+        """One engine iteration.
+
+        Also records a `StepStats` in `self.last_step_stats` so callers can
+        report real per-step numbers without re-deriving them.
+        """
+        t0 = time.perf_counter()
+
         # 1. Free finished
         finished = self.scheduler.free_finished()
 
         # 2. Schedule
         sched_output = self.scheduler.schedule()
 
+        # Token counts before any generation, so new_tokens is exact.
+        lens_before = {
+            req.request_id: len(req.output_tokens)
+            for req in (*sched_output.prefill_requests, *sched_output.decode_requests)
+        }
+
         # 3. Prefill new requests (process all prompt tokens, get first output)
         for req in sched_output.prefill_requests:
+            token_ids = req.prompt_tokens if req.prompt_tokens else [50256]
             next_token = None
-            for pos, token_id in enumerate(req.prompt_tokens):
+            for pos, token_id in enumerate(token_ids):
                 next_token = self._forward_one_token(token_id, pos, req.block_table_ids)
             req.output_tokens.append(next_token)
 
@@ -139,6 +181,30 @@ class LLMEngine:
             next_tokens = self._batched_decode(decode_reqs)
             for req, next_token in zip(decode_reqs, next_tokens):
                 req.output_tokens.append(next_token)
+
+        # 5. Record what this step actually did
+        new_tokens = {}
+        for req in (*sched_output.prefill_requests, *decode_reqs):
+            before = lens_before.get(req.request_id, 0)
+            produced = req.output_tokens[before:]
+            if produced:
+                new_tokens[req.request_id] = produced
+
+        elapsed = time.perf_counter() - t0
+        self.step_count += 1
+        self.last_step_stats = StepStats(
+            step_index=self.step_count,
+            prefill_request_ids=[req.request_id for req in sched_output.prefill_requests],
+            decode_request_ids=[req.request_id for req in decode_reqs],
+            new_tokens=new_tokens,
+            finished_request_ids=[req.request_id for req in finished],
+            batch_size=len(decode_reqs),
+            running=len(self.scheduler.running),
+            waiting=len(self.scheduler.waiting),
+            free_blocks=self.scheduler.num_free_blocks,
+            total_blocks=self.scheduler.num_blocks,
+            step_time_s=elapsed,
+        )
 
         return finished
 
