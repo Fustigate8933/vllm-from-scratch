@@ -80,6 +80,9 @@ Runs on CUDA when available and on CPU otherwise. See `demo/README.md` for the
 concurrency model, the endpoint list, and exactly where each HUD number comes
 from.
 
+![Live demo: 32 concurrent requests, decode batch size 8, 37% of the paged KV
+pool in use](docs/demo.png)
+
 ## Benchmarks
 
 ```bash

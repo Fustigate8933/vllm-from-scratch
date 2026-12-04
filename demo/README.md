@@ -150,7 +150,20 @@ the test run (`pip install pytest httpx`).
 
 ## Screenshot
 
-`docs/demo.png` is a headless browser screenshot of this app mid-burst, taken
-with the app running locally; see the PR description for the exact steps. No
-screen recording is shipped: this environment has no capture hardware, and a
-headless screenshot is the artifact that can be produced and verified here.
+`docs/demo.png` is a full-page headless-Chrome screenshot of the app running
+locally on the RTX 4080 Laptop, captured with the page mid-burst:
+
+1. `uvicorn demo.serve:app --port 8123` (CUDA device selected automatically).
+2. Load the page, set max new tokens to 200 and burst size to 32.
+3. Click “Generate (streamed)”, then “Fire 32 concurrent”.
+4. Full-page (`body`) screenshot while requests were still in flight.
+
+At capture time the DOM reported: `batch_size 8`, `run queue 24 / running 8`,
+`KV 95 / 256 blocks (37.1%)`, `384 tokens/s`, 32 lane cards, 0 finished. Those
+numbers are whatever the engine produced for that run — the screenshot is not
+staged or edited.
+
+No `.webm`/gif is shipped: this environment has no screen recording, so a
+headless screenshot is the artifact that can actually be produced and verified
+here. The animation worth recording is the burst button; run the app locally to
+see it.
