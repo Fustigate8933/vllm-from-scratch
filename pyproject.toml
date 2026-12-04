@@ -8,8 +8,10 @@ dependencies = [
     "transformers==5.12.1",
     "triton==3.7.1",
     "numpy==2.5.0",
+    "fastapi==0.165.1",
+    "uvicorn==0.55.0",
 ]
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["models*", "naive*", "kvcache*", "kvcache_paged*", "scheduler_continuous_batching*", "phase5_optimized*", "benchmarks*", "tests*"]
+include = ["models*", "naive*", "kvcache*", "kvcache_paged*", "scheduler_continuous_batching*", "phase5_optimized*", "benchmarks*", "tests*", "demo*"]
