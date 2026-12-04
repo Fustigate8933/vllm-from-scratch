@@ -18,6 +18,10 @@ uvicorn demo.serve:app --host 127.0.0.1 --port 8000
 Open <http://127.0.0.1:8000>. The first start downloads GPT-2 (~500 MB) into the
 Hugging Face cache; after that startup is a couple of seconds.
 
+Stopping: an open page keeps one SSE connection alive, and uvicorn's graceful
+shutdown waits for connections, so close the tab (or press Ctrl-C twice) when
+you want the server to exit immediately.
+
 Device selection is automatic: CUDA when `torch.cuda.is_available()`, otherwise
 CPU. Force or constrain it with environment variables:
 
