@@ -21,23 +21,10 @@ def gpt2_forward(tokens: torch.Tensor, weights: dict) -> torch.Tensor:
     Returns:
         logits: (batch_size, seq_len, vocab_size)
 
-    TODO (you implement):
-        1. Token embedding + position embedding
-        2. For each transformer block:
-           a. Layer norm 1
-           b. Multi-head causal self-attention (the big one)
-           c. Residual connection
-           d. Layer norm 2
-           e. Feed-forward network (MLP)
-           f. Residual connection
-        3. Final layer norm
-        4. Project to vocab logits
-
-    Hints:
-        - GPT-2 uses pre-norm (layer norm before attention/MLP, not after)
-        - Causal mask: position i can only attend to positions <= i
-        - GPT-2 attention: Q, K, V are computed from a single fused linear layer (c_attn)
-        - n_heads=12, d_model=768, d_head=64 for GPT-2 small
+    Per block this is: layer norm, causal multi-head self-attention, residual,
+    layer norm, MLP, residual. GPT-2 uses pre-norm blocks (the norms sit before
+    attention and MLP, not after) and computes Q, K, V from one fused `c_attn`
+    projection. For GPT-2 small: n_heads=12, d_model=768, d_head=64.
     """
 
     B, T = tokens.shape
@@ -87,17 +74,10 @@ def generate(prompt_tokens: torch.Tensor, weights: dict, max_new_tokens: int = 5
     """
     Naive autoregressive generation. Runs FULL forward pass every step.
 
-    TODO (you implement):
-        1. Start with prompt_tokens
-        2. Loop max_new_tokens times:
-           a. Run gpt2_forward on the ENTIRE sequence so far
-           b. Take logits at the LAST position
-           c. Sample or argmax to get next token
-           d. Append to sequence
-        3. Return generated token ids
-
-    Notice: every step recomputes attention over ALL previous tokens.
-    Step N does O(N) work. Total generation is O(N²). This is the waste.
+    Every step runs a full forward pass over the whole sequence so far and keeps
+    only the last position's logits. Step N therefore does O(N) attention work,
+    making generation O(N²) overall — the waste that the KV cache in
+    `kvcache/generate.py` removes.
     """
 
     tokens = prompt_tokens  # already (1, T) from caller

@@ -67,7 +67,8 @@ class PagedKVCache:
         v_cache: (n_layers, num_blocks, block_size, n_heads, d_head)
     """
 
-    def __init__(self, num_blocks: int, block_size: int, n_layers: int, n_heads: int, d_head: int, device: str = "cuda"):
+    def __init__(self, num_blocks: int, block_size: int, n_layers: int, n_heads: int, d_head: int, device: str | None = None):
+        device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.block_size = block_size
         self.n_layers = n_layers
         self.n_heads = n_heads
@@ -243,5 +244,5 @@ if __name__ == "__main__":
     print(f"Output: {output_text}")
     print(f"Generated {tokens_generated} tokens in {elapsed:.2f}s")
     print(f"Speed: {tokens_generated / elapsed:.1f} tok/s (paged attention)")
-    print(f"\nPhase 1 (naive): 191.2 tok/s")
-    print(f"Note: paging adds overhead for 1 request. The win is multi-request memory efficiency.")
+    print("\nRun `python -m naive.generate` on the same machine for the phase 1 baseline.")
+    print("Note: paging adds overhead for 1 request. The win is multi-request memory efficiency.")

@@ -26,13 +26,9 @@ def prefill(tokens: torch.Tensor, weights: dict) -> tuple[torch.Tensor, list[tup
         kv_cache: list of (K, V) per layer
                   each K, V is (1, n_heads, T, d_head)
 
-    TODO (you implement):
-        Same as gpt2_forward, BUT:
-        - After computing K and V for each layer, store them
- It would take the first 12 × T × 64 elements It would take the first 12 × T × 64 elements      - Return the full kv_cache alongside logits
-
-    This is basically your Phase 1 forward pass with one addition:
-    save K, V at each layer into a list.
+    This is the phase 1 forward pass with one addition: every layer's K and V
+    are saved as they are computed, so decode steps can reuse them instead of
+    recomputing them from the whole sequence.
     """
     B, T = tokens.shape
     n_heads = weights["n_heads"]
@@ -104,24 +100,18 @@ def decode_one(
         logits: (1, 1, vocab_size) — logits for just this one position
         kv_cache: updated cache with new K/V appended
 
-    TODO (you implement):
-        For each layer:
-        1. Embed the single token (wte + wpe at position `pos`)
-        2. LayerNorm, compute Q, K_new, V_new for THIS token only
-        3. Append K_new, V_new to the cached K, V:
-              K_full = cat(K_cached, K_new, dim=2)  # seq dim
-              V_full = cat(V_cached, V_new, dim=2)
-        4. Attention: Q (1,n_heads,1,d_head) attends over K_full (1,n_heads,pos+1,d_head)
-           - No causal mask needed! Q is only 1 position, attending to all past = valid
-        5. Output projection, residual, MLP, residual (same as before)
-        6. Store updated (K_full, V_full) in the new cache
+    Per layer: embed the single token, layer-norm it, project Q together with the
+    new K and V, append the new K/V to the cached tensors, then attend with Q
+    over the full cached history. No causal mask is needed: Q is a single
+    position and every cached position precedes it.
 
     Key difference from Phase 1:
         - x is (1, 1, 768) — one token, not the full sequence
         - Q is (1, n_heads, 1, d_head) — one query
-        - K, V come from cache — you don't recompute them
+        - K, V come from the cache instead of being recomputed
 
-    This is O(1) per token (fixed work regardless of sequence length).
+    Per token this does O(1) work in the number of *previous* tokens instead of
+    re-running the whole sequence through every layer.
     """
     n_heads = weights["n_heads"]
     d_model = weights["d_model"]
@@ -176,14 +166,9 @@ def generate(prompt_tokens: torch.Tensor, weights: dict, max_new_tokens: int = 5
     """
     Generate with KV cache: prefill once, then decode one token at a time.
 
-    TODO (you implement):
-        1. Run prefill() on prompt_tokens → logits, kv_cache
-        2. Get first new token from logits[:, -1, :]
-        3. Loop:
-           a. Run decode_one(new_token, position, kv_cache) → logits, kv_cache
-           b. Argmax logits[:, -1, :] for next token
-           c. Break on EOS (50256)
-        4. Return full sequence
+    Prefill the prompt once to get the first new token and the initial cache,
+    then decode one token at a time, breaking on EOS (token 50256), and return
+    the whole sequence.
     """
     logits, kv_cache = prefill(prompt_tokens, weights)
     next_id = torch.argmax(logits[0, -1, :]).item()
@@ -227,4 +212,4 @@ if __name__ == "__main__":
     print(f"Output: {output_text}")
     print(f"Generated {tokens_generated} tokens in {elapsed:.2f}s")
     print(f"Speed: {tokens_generated / elapsed:.1f} tok/s (with KV cache)")
-    print(f"\nCompare to Phase 1 naive baseline: 191.2 tok/s")
+    print("\nRun `python -m naive.generate` on the same machine for the phase 1 baseline.")
