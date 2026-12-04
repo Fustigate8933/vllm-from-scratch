@@ -17,7 +17,7 @@ top of a hand-written GPT-2 forward pass.
 
 Verified with Python 3.12.3, torch 2.12.1+cu130, transformers 5.12.1,
 triton 3.7.1, numpy 2.5.0 on an NVIDIA RTX 4080 Laptop GPU (11.6 GiB,
-driver 610.57.04). Everything also runs on CPU — slower, and the Triton kernel
+driver 610.57.04). Everything also runs on CPU and the Triton kernel
 still requires CUDA at runtime.
 
 ## Setup
